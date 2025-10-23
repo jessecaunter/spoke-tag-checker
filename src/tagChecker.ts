@@ -40,9 +40,7 @@ export const checkTags = (input: string): string => {
           }
 
           // 8. If closing tag, and it matches the last tag in the stack array, pop it off the stack
-          if (tag === stack[stack.length - 1]) {
-            stack.pop()
-          }
+          stack.pop()
         }
         i += 1
       } else {
