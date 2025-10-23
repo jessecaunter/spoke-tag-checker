@@ -2,7 +2,7 @@ const isUpperCaseRegex = (char: string | undefined) => {
   return char !== undefined && /[A-Z]/.test(char)
 }
 
-const checkTags = (input: string): string => {
+export const checkTags = (input: string): string => {
   const stack: string[] = []
   let i = 0
 
