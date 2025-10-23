@@ -1,13 +1,14 @@
 import { checkTags } from './tagChecker'
 
 describe('Tag Checker', () => {
+  // Basic test cases
   test('correctly nested tags', () => {
     expect(checkTags('The following text<C><B>is centred and in boldface</B></C>'))
       .toBe('Correctly tagged paragraph')
   })
 
   test('invalid tags ignored', () => {
-    expect(checkTags('<B>This <\\g>is <B>boldface</B> in <<*> a</B> <\\6> <<d>sentence'))
+    expect(checkTags(String.raw`<B>This <\g>is <B>boldface</B> in <<*> a</B> <\6> <<d>sentence`))
       .toBe('Correctly tagged paragraph')
   })
 
@@ -26,6 +27,7 @@ describe('Tag Checker', () => {
       .toBe('Expected </B> found #')
   })
 
+  // Additional edge cases
   test('plain text no tags', () => {
     expect(checkTags('Just plain text'))
       .toBe('Correctly tagged paragraph')
