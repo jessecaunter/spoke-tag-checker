@@ -61,8 +61,4 @@ export const checkTags = (input: string): string => {
     // 11. If there's something left in the stack array, print "Expected </B> found #"
     return `Expected </${stack[stack.length - 1]}> found #`
   }
-
-
-  return "Correctly tagged paragraph"
-  
 }
