@@ -12,10 +12,10 @@ export const checkTags = (input: string): string => {
       const startPos = i
       // 2. Check if next char is "/" to see if opening tag or closing tag
       i += 1
-      const tagType = input[i] === "/" ? "closing" : "opening"
+      const isClosingTag = input[i] === "/"
 
       // 3. Get the string immediately following, up until the closing angle bracket
-      if (tagType === "closing") {
+      if (isClosingTag) {
         i += 1
       }
       const tag = input[i]
@@ -25,22 +25,22 @@ export const checkTags = (input: string): string => {
       const isValidTag = tag !== undefined && isUpperCaseRegex(tag) && (input[i] === ">")
 
       if (isValidTag){
-        // 5. If opening tag, push to the stack array
-        if (tagType === "opening") {
-          stack.push(tag)
-        } else if (tagType === "closing") {
-          // 6. If closing tag, but there's nothing in the stack array, print "Expected # found </C>"
+        if (isClosingTag) {
+          // 5. If closing tag, but there's nothing in the stack array, print "Expected # found </C>"
           if (stack.length === 0) {
             return `Expected # found </${tag}>`
           }
           
-          // 7. If closing tag, but it doesn't match the last tag in the stack array, print "Expected </C> found </B>"
+          // 6. If closing tag, but it doesn't match the last tag in the stack array, print "Expected </C> found </B>"
           if (tag !== stack[stack.length - 1]) {
             return `Expected </${stack[stack.length - 1]}> found </${tag}>`
           }
 
-          // 8. If closing tag, and it matches the last tag in the stack array, pop it off the stack
+          // 7. If closing tag, and it matches the last tag in the stack array, pop it off the stack
           stack.pop()
+        } else {
+          // 8. If opening tag, push to the stack array
+          stack.push(tag)
         }
         i += 1
       } else {
