@@ -14,13 +14,13 @@ export const checkTags = (input: string): string => {
       i += 1
       const isClosingTag = input[i] === "/"
 
-      // 3. Get the string immediately following, up until the closing angle bracket
+      // 3. Get the char immediately following
       if (isClosingTag) {
         i += 1
       }
       const tag = input[i]
 
-      // 4. Validate this - it should be only one uppercase letter, otherwise ignore it
+      // 4. Validate the tag - it should be a single uppercase letter, followed by a ">"
       i += 1
       const isValidTag = tag !== undefined && isUpperCaseRegex(tag) && (input[i] === ">")
 
@@ -44,6 +44,7 @@ export const checkTags = (input: string): string => {
         }
         i += 1
       } else {
+        // Invalid tag format - reset to the char after '<' and continue parsing
         i = startPos + 1
       }
     } else {
